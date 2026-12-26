@@ -170,10 +170,15 @@ exe SHA256：                          REF 提交：
 
 ## 9. `TerminateScene` 和 ManagedFrame
 
-结论：不改。`f83743b9` 日志中的 `The game shuts down (TerminateScene)` 更像是正常关闭游戏：
+`TerminateScene` 会让 REF 停止打开托管帧，上游靠这个时机修复了退出崩溃（`1715ef66`），所以触发时机不变。
 
-- 之后约 5.2 秒 REF 报告窗口不再收到消息，6.2 秒后日志结束。
-- 诊断第 7 次按当时帧率要在第 6 次之后约 30 秒，`TerminateScene` 在 26.4 秒时就来了，所以缺第 7 次不能说明停帧。
-- 上游 `1715ef66` 靠这个时机修复了退出崩溃，复位标志会把崩溃带回来。
+本分支加了恢复，仅 RE9：触发后如果又开始了 60 帧，且中间没有新的 `Terminate*` 或 `Finalize*`，就重新打开托管帧，并记录：
 
-推翻它的证据：同一份日志中，`TerminateScene` 之后还有新的 `Heartbeat diag`。出现时再处理。
+```text
+[ManagedFrame] 60 frames began after the teardown entry: the game is not shutting down, managed frames open again.
+```
+
+- 出现这行：游戏运行中确实会调用 `TerminateScene`，恢复生效。
+- 只有 `The game shuts down (TerminateScene)`，随后日志结束：就是正常关闭。
+
+`f83743b9` 那次更像正常关闭：约 5.2 秒后 REF 已取不到窗口过程，6.2 秒后日志结束。运行中误判【未验证】。正常关闭时不会再开始 60 帧，这是假设，也【未验证】。

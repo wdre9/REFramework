@@ -88,6 +88,11 @@ namespace sdk {
     std::atomic<bool> s_shutting_down{false};
     std::atomic<int32_t> s_open_frames{0};
 
+    // Frames begun since the last teardown entry (note_frame_after_shutdown). A teardown is expected to begin none; 60
+    // leaves room for frames still in flight.
+    constexpr uint32_t FRAMES_UNTIL_RESUME = 60;
+    std::atomic<uint32_t> s_frames_since_teardown_entry{0};
+
     // How long begin_shutdown waits, on the game thread, for the frames open when the teardown starts. Measured in
     // RE4, RE9 and Kunitsu-Gami (#1910): a plugin thread's frame is held 0.05-5 ms (median), 147 ms at most; the wait
     // took 0.006-1.3 ms when the teardown started; a normal close (WM_CLOSE to exit) takes 3.7-5.3 s. 1 s is ~7x the
@@ -1308,6 +1313,8 @@ namespace sdk {
     }
 
     void sdk::VMContext::begin_shutdown(std::string_view entry) {
+        s_frames_since_teardown_entry = 0;
+
         if (s_shutting_down.exchange(true)) {
             return;
         }
@@ -1330,6 +1337,15 @@ namespace sdk {
         } else {
             spdlog::info("[ManagedFrame] The game shuts down ({}): no new frames from here on ({} were open, ended after {:.3f} ms).", entry, open, waited);
         }
+    }
+
+    void sdk::VMContext::note_frame_after_shutdown() {
+        if (!s_shutting_down.load() || ++s_frames_since_teardown_entry < FRAMES_UNTIL_RESUME) {
+            return;
+        }
+
+        s_shutting_down = false;
+        spdlog::warn("[ManagedFrame] {} frames began after the teardown entry: the game is not shutting down, managed frames open again.", FRAMES_UNTIL_RESUME);
     }
 
     namespace {

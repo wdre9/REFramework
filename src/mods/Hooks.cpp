@@ -950,6 +950,8 @@ void Hooks::global_application_entry_hook_internal(void* entry, const char* name
     // sdk::VMContext::begin_shutdown).
     if (const std::string_view entry_name{name}; entry_name.starts_with("Terminate") || entry_name.starts_with("Finalize")) {
         sdk::VMContext::begin_shutdown(name);
+    } else if (hash == "BeginRendering"_fnv && sdk::GameIdentity::get().is_re9()) {
+        sdk::VMContext::note_frame_after_shutdown();
     }
 
     if (!g_framework->is_game_data_initialized()) {

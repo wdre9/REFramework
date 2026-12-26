@@ -131,6 +131,10 @@ public:
     // waits up to 1 s for the frames open now to end; frames still open then are logged.
     static void begin_shutdown(std::string_view entry);
 
+    // A frame begins (BeginRendering, on the game thread). After begin_shutdown, a game that keeps rendering without
+    // another teardown entry is not shutting down: managed frames open again. Does nothing otherwise.
+    static void note_frame_after_shutdown();
+
     class Exception : public std::exception {
     public:
         const char* what() const override {
