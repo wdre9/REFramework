@@ -1,4 +1,5 @@
 #include <atomic>
+#include <chrono>
 #include <format>
 #include <unordered_map>
 #include <cwchar>
@@ -2256,10 +2257,11 @@ void IntegrityCheckBypass::immediate_patch_re9() {
     }
 }
 
-// Every run of 3 or more DWORDs less than 1000 frames behind frame_count, as "+offset prev|lags|next".
+// Every run of 3 to 16 DWORDs less than 1000 frames behind frame_count, as "+offset prev|lags|next".
 static std::string describe_near_frame_runs(uintptr_t base, size_t start, size_t end, uint32_t frame_count) {
     static constexpr size_t PAGE = 0x1000;
     static constexpr size_t MIN_RUN = 3;
+    static constexpr size_t MAX_RUN = 16; // RE9 has a table of all primes at renderer+0x3DA0, over 100 of them are in range at a time
     static constexpr size_t MAX_RUNS = 16;
 
     std::string out{};
@@ -2269,7 +2271,7 @@ static std::string describe_near_frame_runs(uintptr_t base, size_t start, size_t
     uint32_t previous = 0;
 
     const auto finish_run = [&](size_t offset, const std::string& next) {
-        if (run.size() >= MIN_RUN && ++run_count <= MAX_RUNS) {
+        if (run.size() >= MIN_RUN && run.size() <= MAX_RUN && ++run_count <= MAX_RUNS) {
             out += std::format(" +0x{:X} {}|", offset - run.size() * sizeof(uint32_t), before_run);
             for (const auto value : run) {
                 out += std::format("{},", frame_count - value);
@@ -2310,18 +2312,23 @@ static std::string describe_near_frame_runs(uintptr_t base, size_t start, size_t
 
 // While the RE9 heartbeat cluster is not confirmed, report why: nothing else logs it. Read only.
 static void log_heartbeat_diagnostics(void* renderer, bool has_type, bool has_get_render_frame, uint32_t frame_count, size_t candidate_count) {
-    static constexpr uint32_t MAX_REPORTS = 10;
+    using namespace std::chrono_literals;
+    static constexpr uint32_t MAX_REPORTS = 60; // 30 minutes
     static constexpr size_t KNOWN_OFFSET = 0x3328;
-    static uint32_t calls = 0;
-    static uint32_t next_report = 300; // doubles, so both the menu and later gameplay are covered
+    static auto next_report = std::chrono::steady_clock::now() + 10s;
     static uint32_t reports = 0;
+    static bool reported_ud2 = false;
 
-    if (reports >= MAX_REPORTS || ++calls < next_report) {
+    const auto now = std::chrono::steady_clock::now();
+    const auto first_ud2 = !reported_ud2 && s_ud2_jobs_caught.load(std::memory_order_relaxed) > 0;
+
+    if (reports >= MAX_REPORTS || (now < next_report && !first_ud2)) {
         return;
     }
 
     ++reports;
-    next_report *= 2;
+    reported_ud2 = reported_ud2 || first_ud2;
+    next_report = now + 30s;
 
     spdlog::info("[IntegrityCheckBypass] Heartbeat diag {}/{}: renderer 0x{:X}, type {}, get_RenderFrame {}, frame {}, candidates {}, UD2 jobs caught {}",
         reports, MAX_REPORTS, (uintptr_t)renderer, has_type, has_get_render_frame, frame_count, candidate_count, s_ud2_jobs_caught.load(std::memory_order_relaxed));

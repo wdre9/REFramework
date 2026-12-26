@@ -8,7 +8,7 @@
 
 ## 1. 开工前要知道的事
 
-1. 【实测】旧版 REF `22c713ce` 在 12 月 25 日的 exe 上两次进入主菜单，PAK hook 全部装上，`Could not find` 仍是下面 6 条。**`186a343` 和本分支还没有在这个 exe 上运行过【未验证】。**
+1. 【实测】旧版 REF `22c713ce` 在 12 月 25 日的 exe 上两次进入主菜单，PAK hook 全部装上，`Could not find` 仍是下面 6 条。本分支 `f83743b9` 也在主菜单运行过一次，结果相同。**读档后的实际游玩【未验证】。**
 2. 【源码】`patch_version_hook` 及其寄存器回退已在 #1830（`0352bbd`）删除。日志里出现它，说明用了旧构建。
 3. 【日志】以下 6 条在 PAK mod 正常加载的 RE9 日志（#1851）中也存在，单独出现不算失配：
    - `Could not find conditional_jmp for DD2, attempting fallback.`
@@ -18,7 +18,7 @@
    - `Could not find PE header integrity check!`
    - `Could not find stack destroyer!`
 4. 【源码】找不到 sha3 起点或终点时，`restore_unencrypted_paks` 提前返回，后面的 PAK hook 全部不安装。
-5. 【实测】旧 exe 上心跳在第 1098、1198 帧确认；新 exe 上两次运行都没有出现 `Found heartbeat cluster`。`22c713ce` 和 `186a343` 的心跳代码相同，所以变化来自游戏。原因【未验证】，本分支会打印 `Heartbeat diag`。
+5. 【实测】旧 exe 上心跳在第 1098、1198 帧确认；新 exe 上两次运行都没有出现 `Found heartbeat cluster`。`22c713ce` 和 `186a343` 的心跳代码相同，所以变化来自游戏。`f83743b9` 的诊断显示 Renderer、类型和 `get_RenderFrame` 都正常，`+0x3328` 已是别的数据，主菜单中 `UD2 jobs caught` 为 0。惩罚是否还在【未验证】，要看实际游玩。
 6. 【日志】现有 DLC 的路径是 `dlc\re_dlc_stm_<AppID>.pak` 和它的 `.sub_000.pak`。新 DLC 的 AppID 是 5857750，文件名【未验证】。
 
 ## 2. T-7 至 T-1：基线
@@ -151,7 +151,7 @@ exe SHA256：                          REF 提交：
 
 | 改动 | 依据 | 新日志 |
 |---|---|---|
-| 心跳未确认时打印诊断，只读，最多 10 次，仅 RE9 | 新 exe 两次运行都没有心跳日志 | `Heartbeat diag` |
+| 心跳未确认时打印诊断，只读，10 秒后开始，每 30 秒一次，最多 60 次，首次抓到 UD2 时立即打印，仅 RE9 | 新 exe 两次运行都没有心跳日志 | `Heartbeat diag` |
 | 自动分配跳过带路径的家族 | #1851 日志中 mod 进入了 DLC 家族 | 无 |
 | RE9 的 sha3 终点先在起点后 0x1000 字节内找，找不到再用原来的全模块扫描 | 预防性改动，没有失败记录。新旧 exe 的距离都是 0x300 | `No sha3_rsa_code_end within` |
 | 补上两处静默失败的日志 | 读代码 | `Could not find pak_load_patch_load_function`、`conditional_jmp fallback for DD2 has no` |
@@ -165,3 +165,15 @@ exe SHA256：                          REF 提交：
 | `near-frame values` 在别处列出 6 个连续值 | 心跳移位，按新偏移处理 |
 | 一直是 `none`，且 `UD2 jobs caught 0` | 心跳和惩罚可能已随 Denuvo 移除，不需要同步。要在实际游玩中确认 |
 | 一直是 `none`，但 `UD2 jobs caught` 增加 | 惩罚仍在，心跳换了形式 |
+
+`renderer+0x3DA0` 起是一张质数表，不是心跳，也不是帧历史。`f83743b9` 日志里 4 段 113 到 137 个的连续值全是连续质数，反推的起点相同。诊断现在忽略超过 16 个值的连续段。
+
+## 9. `TerminateScene` 和 ManagedFrame
+
+结论：不改。`f83743b9` 日志中的 `The game shuts down (TerminateScene)` 更像是正常关闭游戏：
+
+- 之后约 5.2 秒 REF 报告窗口不再收到消息，6.2 秒后日志结束。
+- 诊断第 7 次按当时帧率要在第 6 次之后约 30 秒，`TerminateScene` 在 26.4 秒时就来了，所以缺第 7 次不能说明停帧。
+- 上游 `1715ef66` 靠这个时机修复了退出崩溃，复位标志会把崩溃带回来。
+
+推翻它的证据：同一份日志中，`TerminateScene` 之后还有新的 `Heartbeat diag`。出现时再处理。
