@@ -1,0 +1,37 @@
+name: RE9 adapt build
+on:
+  push:
+    branches: [re9-dlc-adapt]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          submodules: recursive
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Configure CMake
+        run: cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -DCMAKE_BUILD_TYPE=Release -DDEVELOPER_MODE=OFF "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+
+      - name: Build
+        run: cmake --build build --config Release --target REFramework
+
+      - name: Record revision and hash
+        shell: pwsh
+        run: |
+          $dll = "build/bin/REFramework/dinput8.dll"
+          "commit $env:GITHUB_SHA`nconfig Release DEVELOPER_MODE=OFF`nsha256 $((Get-FileHash $dll -Algorithm SHA256).Hash)" | Tee-Object build/bin/REFramework/BUILD_INFO.txt
+
+      - name: Upload
+        uses: actions/upload-artifact@4cec3d8aa04e39d1a68397de0c4cd6fb9dce8ec1
+        with:
+          name: REFramework-re9-adapt-release-devoff
+          path: |
+            build/bin/REFramework/dinput8.dll
+            build/bin/REFramework/BUILD_INFO.txt
+          if-no-files-found: error

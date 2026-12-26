@@ -1,0 +1,145 @@
+# RE9《Echoes of Spencer》首日适配
+
+- 基线：上游 master `186a343`（2026-12-23）。本分支没有改动任何 C++ 代码。
+- 目标：DLC 正常解锁后，让 REFramework 恢复兼容。不涉及授权绕过或提前解锁。
+- 改代码前先读 [`AGENTS.md`](../../AGENTS.md) 和 [`tests/TESTING.md`](../../tests/TESTING.md)：**先在游戏中复现失败，再修复。**
+
+每条结论标明来源：【日志】公开 issue 的日志；【源码】读代码得出；【未验证】需要实机。
+
+## 1. 开工前要知道的事
+
+1. 【源码】`IntegrityCheckBypass.cpp` 最后修改于 12 月 17 日，早于 12 月 23 日移除 Denuvo 的更新。**当前代码对新 exe 是否有效【未验证】，这是第一件要做的事。**
+2. 【源码】`patch_version_hook` 及其寄存器回退已在 #1830（`0352bbd`）删除。日志里出现它，说明用了旧构建。
+3. 【日志】以下 6 条在 PAK mod 正常加载的 RE9 日志（#1851）中也存在，单独出现不算失配：
+   - `Could not find conditional_jmp for DD2, attempting fallback.`
+   - `Could not find second_conditional_jmp for DD2.`
+   - `Could not find conditional move instruction for thread scheduler corruptor in RE9!`
+   - `Could not find thread scheduler corruptor in RE9!`
+   - `Could not find PE header integrity check!`
+   - `Could not find stack destroyer!`
+4. 【源码】找不到 sha3 起点或终点时，`restore_unencrypted_paks` 提前返回，后面的 PAK hook 全部不安装。
+5. 【源码】心跳从未匹配时没有任何日志，只能靠缺少 `Found heartbeat cluster` 判断。
+6. 【日志】现有 DLC 的路径是 `dlc\re_dlc_stm_<AppID>.pak` 和它的 `.sub_000.pak`。新 DLC 的 AppID 是 5857750，文件名【未验证】。
+
+## 2. T-7 至 T-1：基线
+
+构建：推送到本分支会触发 `RE9 adapt build`（Release + `DEVELOPER_MODE=OFF`），产物在 Actions 页面下载。本地构建：
+
+```powershell
+git submodule update --init --recursive
+cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -DDEVELOPER_MODE=OFF "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+cmake --build build --config Release --target REFramework
+```
+
+采集（在 `dev\re9-dlc-adapt` 下运行，需要 Python 3.11+）：
+
+```powershell
+py refkit.py snapshot "<游戏目录>" before.json
+py refkit.py classify "<游戏目录>\re2_framework_log.txt"
+```
+
+- [ ] 备份 `re9.exe`、DLL 和存档
+- [ ] `pak_mods` 放一个已知可用的测试 PAK
+- [ ] 冷启动 5 次，每次都另存日志，REF 只保留上一份
+- [ ] `REQUIRED LINES` 没有 `MISSING`，稳定运行 30 分钟
+- [ ] 选一份存为 `baseline.txt`
+
+如果现在就失配，直接进入第 4 节，不要等 DLC。
+
+## 3. T-0 至 T+2h：采集和定位
+
+```powershell
+py refkit.py snapshot "<游戏目录>" after.json
+py refkit.py snapdiff before.json after.json
+py refkit.py classify day0.txt --baseline baseline.txt
+```
+
+- [ ] 先看上游有没有新提交或 nightly
+- [ ] 不装 REF 启动一次，确认游戏本身正常
+- [ ] 用基线 DLL 启动并进入 DLC，只收日志
+
+| 类别 | 信号 | 首查 |
+|---|---|---|
+| A | DLC PAK 被拒绝，或是最后的活动（只说明先后，不证明因果） | `pak_load_check_function` |
+| B | 相对基线新增的 `Could not` | 对应函数的模式，见 `signatures-186a343.md` |
+| C | 缺少 PAK 管线日志，或 mod 注入了 `re_dlc` 家族 | `restore_unencrypted_paks`、`pak_load_patch_load_function` |
+| D | 没有 `Found heartbeat cluster`，或反复 `candidates lost` | `re9_heartbeat_bypass`，已知偏移 `0x3328` |
+
+- **分支 1，exe 未变**：不重扫特征码。先查时序和 PAK 注入目标。
+- **分支 2，exe 有变**：先确认 TDB 仍为 83，再只处理相对基线新增的失败。
+
+处理顺序：崩溃和启动失败 → PAK 未加载 → 心跳。心跳失效引起卡顿或崩溃时升为最高级。
+
+PAK 管线先看这三行，第三行需要 `pak_mods` 里有 PAK：
+
+```text
+Found pak_load_patch_load_function
+Pak name: re_chunk_000.pak
+injected N custom pak(s) into family 're_chunk_000.pak.sub_000.pak'
+```
+
+## 4. T+2 至 6h：修补
+
+每次只修一项，单独提交。先让 REF 加载，再附加 x64dbg。
+
+```powershell
+py refkit.py sigcheck re9_dump.bin "<候选模式>"
+```
+
+直接取首个命中的模式必须唯一。RE9 尾声和 PE 头模式本来就有多个候选，要求过滤后只剩一个。
+候选字节模式必须人工复核唯一性和指令边界，AI 生成的也一样。
+
+```text
+工单：            类别：A/B/C/D        分支：1/2
+exe SHA256：                          REF 提交：
+函数与行号：
+失败证据（日志行号）：
+旧模式/旧参数：
+新模式/新参数：
+路线：新特征码 / 回退参数
+通配符位置与理由，或回退值与依据：
+命中数：原始 __  过滤后 __            旧 exe 命中数：__
+修补地址：        原始字节：
+跨度：__ 字节     覆盖完整指令：是/否   有跳转落入跨度：是/否
+合入前日志：
+合入后日志：
+新增失败：
+冷启动：__/10     稳定时长：
+人工复核人：      结论：合入/退回
+```
+
+心跳不得通过删除哨兵或减少确认次数来"修好"。
+
+## 5. T+6 至 12h：回归和分发
+
+- [ ] 冷启动 10 次，本体和 DLC 各 30 分钟
+- [ ] 读档、切区域、死亡重试、正常退出
+- [ ] 测试 PAK 在游戏内生效。界面列表只代表文件被缓存
+- [ ] 相对基线没有新增 `Could not`，没有 `no archive family matched`
+- [ ] Steam 和 Epic 分开测，未测的平台不写支持
+- [ ] 分发 Release + `DEVELOPER_MODE=OFF` 的产物，附提交号和 SHA256
+
+## 6. 已记录、尚未处理的疑点
+
+按仓库规则，这些没有在当前构建上复现，所以没有写修复。
+
+**mod 可能被注入 DLC 家族**
+- 【日志】#1851 的失败日志（`d146137`）：缺少 `Pak name: re_chunk_000.pak`，测试 PAK 被注入 `re_dlc_stm_3990820.pak.sub_000.pak`，加载失败。
+- 【源码】`pak_load_patch_load_function` 的自动分配只检查后缀 `.sub_000.pak`，DLC 包也符合。
+- 【源码】`fb2ee62` 修了造成它的时序问题，后缀判断没变。
+- 复现方法：在 `186a343` 上让 hook 晚于本体挂载，或在 Proton 上多次冷启动，看是否出现 `WRONG_FAMILY`。
+
+**补丁家族 hook 缺失时没有本模块的错误日志**
+- 【源码】`load_patch_func` 为空时直接跳过，只有 `[Scan.cpp]` 的错误。`refkit.py classify` 已能检出。
+
+**mod 在 DLC 内可能不生效**
+- 【未验证】DLC 包后挂载，可能覆盖同名资源。
+
+## 7. 不要做
+
+- 不破解或提前解锁 DLC，不模拟授权。
+- 不把 Denuvo 重新介入当作失配假设。
+- 不用 `DEVELOPER_MODE=ON` 分发。
+- exe 未变时，不重扫全部特征码。
+- 不追求零 `Could not find`。
+- 不回退 #1830 来恢复 `patch_version_hook`。
