@@ -1,5 +1,8 @@
 name: Dev Release
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches-ignore: [re9-dlc-adapt] # built by re9-adapt.yml
+  workflow_dispatch:
 env:
   BUILD_TYPE: Release
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
