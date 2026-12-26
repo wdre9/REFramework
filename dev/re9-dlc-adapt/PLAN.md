@@ -1,6 +1,6 @@
 # RE9《Echoes of Spencer》首日适配
 
-- 基线：上游 master `186a343`（2026-12-23）。本分支没有改动任何 C++ 代码。
+- 基线：上游 master `186a343`（2026-12-23）。C++ 改动只在 `IntegrityCheckBypass.cpp`，见第 8 节。
 - 目标：DLC 正常解锁后，让 REFramework 恢复兼容。不涉及授权绕过或提前解锁。
 - 改代码前先读 [`AGENTS.md`](../../AGENTS.md) 和 [`tests/TESTING.md`](../../tests/TESTING.md)：**先在游戏中复现失败，再修复。**
 
@@ -8,7 +8,7 @@
 
 ## 1. 开工前要知道的事
 
-1. 【源码】`IntegrityCheckBypass.cpp` 最后修改于 12 月 17 日，早于 12 月 23 日移除 Denuvo 的更新。**当前代码对新 exe 是否有效【未验证】，这是第一件要做的事。**
+1. 【实测】旧版 REF `22c713ce` 在 12 月 25 日的 exe 上两次进入主菜单，PAK hook 全部装上，`Could not find` 仍是下面 6 条。**`186a343` 和本分支还没有在这个 exe 上运行过【未验证】。**
 2. 【源码】`patch_version_hook` 及其寄存器回退已在 #1830（`0352bbd`）删除。日志里出现它，说明用了旧构建。
 3. 【日志】以下 6 条在 PAK mod 正常加载的 RE9 日志（#1851）中也存在，单独出现不算失配：
    - `Could not find conditional_jmp for DD2, attempting fallback.`
@@ -18,7 +18,7 @@
    - `Could not find PE header integrity check!`
    - `Could not find stack destroyer!`
 4. 【源码】找不到 sha3 起点或终点时，`restore_unencrypted_paks` 提前返回，后面的 PAK hook 全部不安装。
-5. 【源码】心跳从未匹配时没有任何日志，只能靠缺少 `Found heartbeat cluster` 判断。
+5. 【实测】旧 exe 上心跳在第 1098、1198 帧确认；新 exe 上两次运行都没有出现 `Found heartbeat cluster`。`22c713ce` 和 `186a343` 的心跳代码相同，所以变化来自游戏。原因【未验证】，本分支会打印 `Heartbeat diag`。
 6. 【日志】现有 DLC 的路径是 `dlc\re_dlc_stm_<AppID>.pak` 和它的 `.sub_000.pak`。新 DLC 的 AppID 是 5857750，文件名【未验证】。
 
 ## 2. T-7 至 T-1：基线
@@ -127,10 +127,11 @@ exe SHA256：                          REF 提交：
 - 【日志】#1851 的失败日志（`d146137`）：缺少 `Pak name: re_chunk_000.pak`，测试 PAK 被注入 `re_dlc_stm_3990820.pak.sub_000.pak`，加载失败。
 - 【源码】`pak_load_patch_load_function` 的自动分配只检查后缀 `.sub_000.pak`，DLC 包也符合。
 - 【源码】`fb2ee62` 修了造成它的时序问题，后缀判断没变。
+- 本分支已限制：`base_path` 含路径分隔符时不自动分配。修复后【未验证】。
 - 复现方法：在 `186a343` 上让 hook 晚于本体挂载，或在 Proton 上多次冷启动，看是否出现 `WRONG_FAMILY`。
 
 **补丁家族 hook 缺失时没有本模块的错误日志**
-- 【源码】`load_patch_func` 为空时直接跳过，只有 `[Scan.cpp]` 的错误。`refkit.py classify` 已能检出。
+- 本分支已补上 `Could not find pak_load_patch_load_function`。
 
 **mod 在 DLC 内可能不生效**
 - 【未验证】DLC 包后挂载，可能覆盖同名资源。
@@ -143,3 +144,24 @@ exe SHA256：                          REF 提交：
 - exe 未变时，不重扫全部特征码。
 - 不追求零 `Could not find`。
 - 不回退 #1830 来恢复 `patch_version_hook`。
+
+## 8. 本分支的 C++ 改动
+
+都在 `src/mods/IntegrityCheckBypass.cpp`：
+
+| 改动 | 依据 | 新日志 |
+|---|---|---|
+| 心跳未确认时打印诊断，只读，最多 10 次，仅 RE9 | 新 exe 两次运行都没有心跳日志 | `Heartbeat diag` |
+| 自动分配跳过带路径的家族 | #1851 日志中 mod 进入了 DLC 家族 | 无 |
+| RE9 的 sha3 终点先在起点后 0x1000 字节内找，找不到再用原来的全模块扫描 | 预防性改动，没有失败记录。新旧 exe 的距离都是 0x300 | `No sha3_rsa_code_end within` |
+| 补上两处静默失败的日志 | 读代码 | `Could not find pak_load_patch_load_function`、`conditional_jmp fallback for DD2 has no` |
+
+`Heartbeat diag` 的读法：
+
+| 现象 | 含义 |
+|---|---|
+| `renderer 0x0` 或 `type false` | 找不到 Renderer，问题在 SDK |
+| `renderer+0x3328` 有 6 个接近帧数的值，但前后不是 1 和 0 | 哨兵变了 |
+| `near-frame values` 在别处列出 6 个连续值 | 心跳移位，按新偏移处理 |
+| 一直是 `none`，且 `UD2 jobs caught 0` | 心跳和惩罚可能已随 Denuvo 移除，不需要同步。要在实际游玩中确认 |
+| 一直是 `none`，但 `UD2 jobs caught` 增加 | 惩罚仍在，心跳换了形式 |

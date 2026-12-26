@@ -1,3 +1,5 @@
+#include <atomic>
+#include <format>
 #include <unordered_map>
 #include <cwchar>
 #include <algorithm>
@@ -948,6 +950,11 @@ void* IntegrityCheckBypass::pak_load_patch_load_function(uintptr_t* pak_slots, c
                 continue;
             }
 
+            // The base game's families are bare names, DLC families are full paths (<game>/dlc/re_dlc_*.pak.sub_000.pak).
+            if (std::wstring_view{base_path}.find_first_of(L"\\/") != std::wstring_view::npos) {
+                continue;
+            }
+
             patch_index = next_free_patch_index++;
             did_auto_assign = true;
         }
@@ -1192,10 +1199,29 @@ void IntegrityCheckBypass::restore_unencrypted_paks() {
         "E9 ? ? ? ? 8B 8E 70 01 00 00 48 85 C9 74 ? 48 8B 86 68 01 00 00 48 C1 E1 04", // DD2 dark arisen
     };
 
-    for (const auto& pattern : possible_end_patterns) {
-        s_sha3_code_end = utility::scan(game, pattern);
-        if (s_sha3_code_end) {
-            break;
+    // The end is 0x300 bytes behind the start in every RE9 build seen so far, so a match there is preferred over
+    // the first one in the module.
+    if (sdk::GameIdentity::get().is_re9()) {
+        static constexpr size_t MAX_SHA3_CODE_SIZE = 0x1000;
+
+        for (const auto& pattern : possible_end_patterns) {
+            s_sha3_code_end = utility::scan(*sha3_code_start, MAX_SHA3_CODE_SIZE, pattern);
+            if (s_sha3_code_end) {
+                break;
+            }
+        }
+
+        if (!s_sha3_code_end) {
+            spdlog::warn("[IntegrityCheckBypass]: No sha3_rsa_code_end within 0x{:X} bytes of the start, using the first match in the module", MAX_SHA3_CODE_SIZE);
+        }
+    }
+
+    if (!s_sha3_code_end) {
+        for (const auto& pattern : possible_end_patterns) {
+            s_sha3_code_end = utility::scan(game, pattern);
+            if (s_sha3_code_end) {
+                break;
+            }
         }
     }
 
@@ -1238,6 +1264,8 @@ void IntegrityCheckBypass::restore_unencrypted_paks() {
             } else {
                 spdlog::error("[IntegrityCheckBypass]: Could not create hook for pak_load_patch_load_function!");
             }
+        } else {
+            spdlog::error("[IntegrityCheckBypass]: Could not find pak_load_patch_load_function, custom paks will not be injected!");
         }
     }
 
@@ -1512,6 +1540,8 @@ void IntegrityCheckBypass::immediate_patch_dd2() {
                 } else {
                     spdlog::error("[IntegrityCheckBypass]: Could not find conditional_jmp for DD2.");
                 }
+            } else {
+                spdlog::warn("[IntegrityCheckBypass]: conditional_jmp fallback for DD2 has no \"and eax, 7\" in createBLAS, not patched.");
             }
         } else {
             spdlog::error("[IntegrityCheckBypass]: Could not find createBLAS!");
@@ -1683,6 +1713,9 @@ uintptr_t __fastcall hk_JobQueue_SubmitDescriptor(uintptr_t scheduler, int64_t d
     return g_submit_hook.call<uintptr_t>(scheduler, descriptor, priority, max_workers);
 }
 
+// Jobs validate_job_func found pointing at a UD2, for the heartbeat diagnostics.
+static std::atomic<uint32_t> s_ud2_jobs_caught{0};
+
 // Harmless replacement - just returns
 static void __fastcall noop_job(int64_t, int64_t) {}
 
@@ -1708,6 +1741,8 @@ void validate_job_func(SafetyHookContext& ctx) {
 
         // UD2
         if (*reinterpret_cast<uint16_t*>(func_ptr) == 0x0B0F) {
+            s_ud2_jobs_caught.fetch_add(1, std::memory_order_relaxed);
+
             // if we already have a cached original for this same job, restore it to prevent crashes.
             const auto original_func_ptr = get_submit_descriptor_original_func_ptr(entry, context, argument);
             if (original_func_ptr != 0 && original_func_ptr != func_ptr) {
@@ -2221,6 +2256,95 @@ void IntegrityCheckBypass::immediate_patch_re9() {
     }
 }
 
+// Every run of 3 or more DWORDs less than 1000 frames behind frame_count, as "+offset prev|lags|next".
+static std::string describe_near_frame_runs(uintptr_t base, size_t start, size_t end, uint32_t frame_count) {
+    static constexpr size_t PAGE = 0x1000;
+    static constexpr size_t MIN_RUN = 3;
+    static constexpr size_t MAX_RUNS = 16;
+
+    std::string out{};
+    std::vector<uint32_t> run{};
+    size_t run_count = 0;
+    uint32_t before_run = 0;
+    uint32_t previous = 0;
+
+    const auto finish_run = [&](size_t offset, const std::string& next) {
+        if (run.size() >= MIN_RUN && ++run_count <= MAX_RUNS) {
+            out += std::format(" +0x{:X} {}|", offset - run.size() * sizeof(uint32_t), before_run);
+            for (const auto value : run) {
+                out += std::format("{},", frame_count - value);
+            }
+            out.back() = '|';
+            out += next;
+        }
+        run.clear();
+    };
+
+    for (size_t i = start; i < end; i += sizeof(uint32_t)) {
+        const auto address = base + i;
+
+        if ((i == start || address % PAGE == 0) && IsBadReadPtr((void*)address, sizeof(uint32_t))) {
+            finish_run(i, "?");
+            previous = 0;
+            i += PAGE - address % PAGE - sizeof(uint32_t);
+            continue;
+        }
+
+        const auto value = *(volatile uint32_t*)address;
+
+        if (value > 0 && value <= frame_count && frame_count - value < 1000) {
+            if (run.empty()) {
+                before_run = previous;
+            }
+            run.push_back(value);
+        } else {
+            finish_run(i, std::format("{}", value));
+        }
+
+        previous = value;
+    }
+
+    finish_run(end, "?");
+    return run_count > 0 ? std::format("{} run(s):{}", run_count, out) : "none";
+}
+
+// While the RE9 heartbeat cluster is not confirmed, report why: nothing else logs it. Read only.
+static void log_heartbeat_diagnostics(void* renderer, bool has_type, bool has_get_render_frame, uint32_t frame_count, size_t candidate_count) {
+    static constexpr uint32_t MAX_REPORTS = 10;
+    static constexpr size_t KNOWN_OFFSET = 0x3328;
+    static uint32_t calls = 0;
+    static uint32_t next_report = 300; // doubles, so both the menu and later gameplay are covered
+    static uint32_t reports = 0;
+
+    if (reports >= MAX_REPORTS || ++calls < next_report) {
+        return;
+    }
+
+    ++reports;
+    next_report *= 2;
+
+    spdlog::info("[IntegrityCheckBypass] Heartbeat diag {}/{}: renderer 0x{:X}, type {}, get_RenderFrame {}, frame {}, candidates {}, UD2 jobs caught {}",
+        reports, MAX_REPORTS, (uintptr_t)renderer, has_type, has_get_render_frame, frame_count, candidate_count, s_ud2_jobs_caught.load(std::memory_order_relaxed));
+
+    if (renderer == nullptr) {
+        return;
+    }
+
+    const auto known = (uintptr_t)renderer + KNOWN_OFFSET - sizeof(uint32_t);
+
+    if (!IsBadReadPtr((void*)known, 8 * sizeof(uint32_t))) {
+        const auto* v = (uint32_t*)known;
+        spdlog::info("[IntegrityCheckBypass] Heartbeat diag: renderer+0x{:X} holds {} | {} {} {} {} {} {} | {} (expected 1 | 6 values near the frame | 0)",
+            KNOWN_OFFSET, v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]);
+    }
+
+    // Below this, every small integer in the renderer looks like a recent frame.
+    if (frame_count > 1500) {
+        spdlog::info("[IntegrityCheckBypass] Heartbeat diag: near-frame values in renderer+0x0..0x8000: {}",
+            describe_near_frame_runs((uintptr_t)renderer, 0, 0x8000, frame_count));
+    }
+}
+
 void IntegrityCheckBypass::re9_heartbeat_bypass() {
     // let me explain what's happening here.
     // because the obfuscation has been randomized around the areas we've been patching so far (immediate_patch_re9, see commented out code)
@@ -2241,6 +2365,11 @@ void IntegrityCheckBypass::re9_heartbeat_bypass() {
     static auto renderer_t = sdk::find_type_definition("via.render.Renderer");
     static auto get_RenderFrame = renderer_t != nullptr ? renderer_t->get_method("get_RenderFrame") : nullptr;
     auto renderer = sdk::get_native_singleton("via.render.Renderer");
+    const auto is_re9 = sdk::GameIdentity::get().is_re9();
+
+    if (is_re9 && (renderer == nullptr || renderer_t == nullptr || get_RenderFrame == nullptr)) {
+        log_heartbeat_diagnostics(renderer, renderer_t != nullptr, get_RenderFrame != nullptr, 0, 0);
+    }
 
     if (renderer != nullptr && renderer_t != nullptr && get_RenderFrame != nullptr) {
         static uint32_t* heartbeat_offset_start{nullptr};
@@ -2335,6 +2464,10 @@ void IntegrityCheckBypass::re9_heartbeat_bypass() {
                     spdlog::warn("[IntegrityCheckBypass] Heartbeat candidates lost, restarting scan");
                 }
             }
+        }
+
+        if (is_re9 && heartbeat_offset_start == nullptr) {
+            log_heartbeat_diagnostics(renderer, true, true, frame_count, candidates.size());
         }
     }
 
