@@ -1,0 +1,22 @@
+# 名称 | 热键 | 根类型 | 字段路径 | 值 | 最小 | 最大
+# 值：数字；@同级字段；~数字 = 关闭时恢复原值。最小/最大同时约束当前值和新值，不符就不写。
+# <X>k__BackingField 可以直接写成 X。[*] 表示遍历数组、List、Dictionary。
+#
+# 来源标记
+#   [公开] 类名和字段名出现在公开的 RE9 REFramework 脚本里，本工具未在真实游戏中验证
+#   [待查] 字段名是占位符，必须先用 re9kit type / show 查到真名再启用
+
+# [公开] 射击间隔（app.PlayerEquipment 不是单例，走堆扫描）
+Rapid fire     | F3 | app.PlayerEquipment    | _ShotInterval     | ~0.005 | 0 | 10
+Rapid fire 2   | F3 | app.PlayerEquipment    | _CalcShotInterval | ~0.005 | 0 | 10
+
+# [公开] CP 点数。会进存档，先备份
+Clear points   | F9 | app.AchievementManager | _TotalClearPoint  | 99999  | 0 | 9999999
+
+# [待查] 公开脚本用的是方法 get_PlayerContextFast / get_CurrentHitPoint / get_CurrentMaximumHitPoint，
+#        背后的字段名要自己确认，见 GUIDE.md 第 4 步
+# HP full      | F1 | app.CharacterManager   | PlayerContextFast.HitPoint.CurrentHitPoint | @CurrentMaximumHitPoint | 1 | 100000
+# Invincible   | F2 | app.CharacterManager   | PlayerContextFast.HitPoint.Invincible      | ~1 | 0 | 1
+
+# [待查] 背包：_Inventories 是 [公开]，后面的层级要用 show 逐层展开
+# Item stock   | F4 | app.InventoryManager   | _Inventories[*].TODO[*]._Stock | 99 | 1 | 999

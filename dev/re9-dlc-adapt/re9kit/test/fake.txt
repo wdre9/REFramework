@@ -1,0 +1,8 @@
+# name | key | root | path | value | min | max
+HP      | F1 | app.CharacterManager | _PlayerContextFast.HitPoint._CurrentHP | @_MaxHP | 0 | 100000
+God     | F2 | app.CharacterManager | _PlayerContextFast.HitPoint._Invincible | ~1 | 0 | 1
+List    | F3 | app.CharacterManager | _Stocks[*]._Stock | 99 | 0 | 999
+Dict    | F4 | app.CharacterManager | _ByID[*]._Stock | 77 | 0 | 999
+Refuse  | F5 | app.CharacterManager | _PlayerContextFast.HitPoint._MaxHP | 5 | 0 | 10
+Missing | F6 | app.CharacterManager | _PlayerContextFast.HitPoint._Nope | 1 | 0 | 1
+Heap    | F7 | app.HitPoint | _Rate | ~0.25 | 0 | 1
