@@ -1,0 +1,257 @@
+[2026-12-19 20:35:26.619] [REFramework] [error] [IntegrityCheckBypass]: Could not find sussy_constant usage!
+[2026-12-19 20:35:26.652] [REFramework] [error] [IntegrityCheckBypass]: Could not find sussy_result_2!
+[2026-12-19 20:35:26.706] [REFramework] [error] [IntegrityCheckBypass]: Could not find sussy_result_3!
+[2026-12-19 20:35:26.721] [REFramework] [error] [IntegrityCheckBypass]: Could not find sussy_result_4!
+[2026-12-19 20:35:26.806] [REFramework] [error] [IntegrityCheckBypass]: Could not find conditional_jmp, trying fallback.
+[2026-12-19 20:35:26.821] [REFramework] [error] [IntegrityCheckBypass]: Could not find unique_instruction!
+[2026-12-19 20:35:26.893] [REFramework] [error] [IntegrityCheckBypass]: Could not find stack destroyer!
+[2026-12-19 20:35:27.008] [REFramework] [error] [Scan.cpp:3109] Failed to find function start for 0x7ff71b08b285, cannot resolve instruction
+[2026-12-19 20:35:27.008] [REFramework] [error] [Scan.cpp:3109] Failed to find function start for 0x7ff71b48c185, cannot resolve instruction
+[2026-12-19 20:35:27.008] [REFramework] [error] [Scan.cpp:3109] Failed to find function start for 0x7ff71b7c2b25, cannot resolve instruction
+[2026-12-19 20:35:27.012] [REFramework] [error] [Scan.cpp:3109] Failed to find function start for 0x7ff71ece7ba7, cannot resolve instruction
+[2026-12-19 20:35:27.015] [REFramework] [error] [Scan.cpp:3109] Failed to find function start for 0x7ff721ee7ad4, cannot resolve instruction
+[2026-12-19 20:35:27.074] [REFramework] [error] [Scan.cpp:3109] Failed to find function start for 0x7ff71edb543c, cannot resolve instruction
+[2026-12-19 20:35:30.519] [REFramework] [error] Failed to get type info: unknown exception
+[2026-12-19 20:35:30.519] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:35:31.315] [REFramework] [error] Failed to find TypeInfoNone
+[2026-12-19 20:35:31.583] [REFramework] [error] [REFrameworkConfig] Skipping font D:\SteamLibrary\steamapps\common\RESIDENT EVIL 4  BIOHAZARD RE4\reframework\fonts\rftest_denied.ttf: Access is denied.
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin: starting
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS version -- 1.17.0
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS game name -- RE4
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS renderer data -- type 1
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS tdb type count -- 162644 types
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS TypeDefinition names -- System.String
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS TypeDefinition value types -- Int32 valuetype size 4
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS TypeDefinition parent / derivation
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS tdb find_type of a missing type
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS Method signature -- 2 params
+[2026-12-19 20:35:34.641] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS TypeDefinition get_methods / get_num_methods -- 134 methods
+[2026-12-19 20:35:34.642] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS TypeDefinition get_fields / get_num_fields -- 11 fields
+[2026-12-19 20:35:34.642] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS Field lookup and offset (via.vec3.y) -- offset 4
+[2026-12-19 20:35:34.642] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS Method get_param_modifiers: by value, out parameter, count, too-small buffer -- Max(Int32, Int32) [0 0], System.Int32.TryParse(System.String, System.Int32) [0 2], GetType() 0 parameters, out_size 1 refused
+[2026-12-19 20:35:34.643] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS REFrameworkModule instantiated-method functions are set
+[2026-12-19 20:35:34.643] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS REFrameworkModule instantiated methods callable -- module 1: 26 methods
+[2026-12-19 20:35:34.643] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS get_full_name writes the terminator -- r=0 len=13 buf[13]=0
+[2026-12-19 20:35:34.643] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS get_full_name fails when there is no room for the terminator -- r=1 (size 13 for a 13-character name)
+[2026-12-19 20:35:34.643] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS get_fields writes out_count 0 for a type without fields -- : r=0 out_count=0x0
+[2026-12-19 20:35:34.643] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS get_methods writes out_count 0 for a type without methods -- : r=0 out_count=0x0
+[2026-12-19 20:35:34.643] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS get_params writes out_count 0 for a method without parameters -- System.Object.GetType: r=0 out_count=0x0
+[2026-12-19 20:35:34.644] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS reframework_plugin_initialize runs inside an engine frame -- rc 1 depth 1 VM 1
+[2026-12-19 20:35:34.644] [REFramework] [info] [Plugin] [rftest] plugin_regression: SKIP job validation: a job in a reused job entry never runs the function of the job the entry held before -- REFramework validates job functions from TDB 82 on (immediate_patch_re9); this game is TDB 71
+[2026-12-19 20:35:34.644] [REFramework] [info] [Plugin] [rftest] plugin_regression: SKIP job validation: a job whose function the integrity check replaced still runs its own function -- REFramework validates job functions from TDB 82 on (immediate_patch_re9); this game is TDB 71
+[2026-12-19 20:35:34.644] [REFramework] [info] [Plugin] [rftest] plugin_regression: SKIP job validation: a replaced job runs its own function, not that of another job with the same JobSet, context and argument -- REFramework validates job functions from TDB 82 on (immediate_patch_re9); this game is TDB 71
+[2026-12-19 20:35:34.645] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS register callbacks
+[2026-12-19 20:35:34.645] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS on_pre_application_entry rejects an empty name
+[2026-12-19 20:35:34.650] [REFramework] [info] [rftest] regression: starting (game re4, REFramework c79beac7c6e7cc9b12c4931006fba33d731a5adf 18.12.2026)
+[2026-12-19 20:35:34.650] [REFramework] [info] [rftest] regression: PASS fs.write rejects a root-relative path
+[2026-12-19 20:35:34.651] [REFramework] [info] [rftest] regression: PASS fs.read rejects a drive-relative path
+[2026-12-19 20:35:34.651] [REFramework] [info] [rftest] regression: PASS fs.read rejects a root-relative path
+[2026-12-19 20:35:34.651] [REFramework] [info] [rftest] regression: PASS io.open rejects a root-relative path
+[2026-12-19 20:35:34.651] [REFramework] [error] [JSON] Failed to dump file \SteamLibrary\steamapps\common\RESIDENT EVIL 4  BIOHAZARD RE4\reframework\data\rftest\scratch\rooted.json: json.dump_file does not allow absolute paths
+[2026-12-19 20:35:34.651] [REFramework] [info] [rftest] regression: PASS json.dump_file refuses a root-relative path
+[2026-12-19 20:35:34.651] [REFramework] [info] [rftest] regression: PASS json.load_file rejects a root-relative path
+[2026-12-19 20:35:34.651] [REFramework] [info] [rftest] regression: PASS imgui.load_font rejects a root-relative path
+[2026-12-19 20:35:34.652] [REFramework] [info] [rftest] regression: PASS relative paths still work (fs, io, json)
+[2026-12-19 20:35:34.657] [REFramework] [info] [rftest] regression: PASS package.loadlib loads a DLL from reframework/data
+[2026-12-19 20:35:34.658] [REFramework] [info] [rftest] regression: PASS package.loadlib returns nil plus a message for a missing DLL
+[2026-12-19 20:35:34.658] [REFramework] [info] [rftest] regression: PASS package.loadlib inside a coroutine returns its own results
+[2026-12-19 20:35:34.659] [REFramework] [info] [rftest] regression: PASS DLL write check covers names Windows normalizes (trailing dot, trailing space, NUL)
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS loadlib and require refuse a file reached by an 8.3 short name ending in .DLL
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS set_field with a ValueType writes only the field (via.vec3.x)
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS set_field on a System.Char field stores the value
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS ValueType read_* rejects reads that run past the buffer
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS REManagedObject read_*/write_* reject values that run past the object
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS array[i] = ValueType stores the value (System.Guid)
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS array[i] = value checks the index and the kind of value
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS REManagedObject read_dword(0xE) on a String reads across the header's end (control)
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS REManagedObject read_*/write_* on a String are bounded by the String's own size
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS REManagedObject read_*/write_* on a short String stop at the String's end
+[2026-12-19 20:35:34.661] [REFramework] [info] [rftest] regression: PASS REField:get_data(nil) on a non-literal static System.String field reads the String (control)
+[2026-12-19 20:35:34.663] [REFramework] [info] [rftest] regression: PASS an object pushed again after add_ref() and release() holds its own reference
+[2026-12-19 20:35:34.663] [REFramework] [info] [rftest] regression: PASS integer argument to a System.Double parameter
+[2026-12-19 20:35:34.664] [REFramework] [info] [rftest] regression: PASS float argument to a System.Int32 parameter
+[2026-12-19 20:35:34.664] [REFramework] [info] [rftest] regression: PASS integer address to an out System.Single / System.Double parameter
+[2026-12-19 20:35:34.664] [REFramework] [info] [rftest] regression: PASS scalar * vector
+[2026-12-19 20:35:34.664] [REFramework] [info] [rftest] regression: PASS vector * vector raises instead of returning zeros
+[2026-12-19 20:35:34.664] [REFramework] [info] [rftest] regression: PASS Matrix4x4f / Quaternion negative index reads return nil
+[2026-12-19 20:35:34.664] [REFramework] [info] [rftest] regression: PASS Matrix4x4f / Quaternion out-of-range writes raise
+[2026-12-19 20:35:34.665] [REFramework] [info] [rftest] regression: PASS a method called on a ValueType gets the value as `this` in every call spelling -- 28 calls
+[2026-12-19 20:35:34.665] [REFramework] [info] [rftest] regression: SKIP a string written into a two-dimensional string array is stored -- no System.String[,] instance known in this game (looked for the static fields app.UIPartsContactPanelBase.mArrPlayStateName, snow.eventcut.UniqueEventManager.OtomoClipNodeMatrix)
+[2026-12-19 20:35:34.665] [REFramework] [info] [rftest] regression: PASS REField:get_data(nil) on a literal System.String field returns the constant's text -- checked System.Collections.Generic.LinkedList`1<!0>.VersionName
+[2026-12-19 20:35:34.667] [REFramework] [info] [rftest] regression: PASS a script's load and its first re.on_frame call run inside an engine frame -- at load: thread reference count 1, VM global frame count 2; first re.on_frame call (frame 1): 1, 1
+[2026-12-19 20:35:34.669] [REFramework] [info] [rftest] regression: PASS a primitive passed as a ValueType or a boxed value arrives as its value -- 24 calls
+[2026-12-19 20:35:34.669] [REFramework] [info] [rftest] regression: PASS imgui.get_id(int) hashes with the ID stack
+[2026-12-19 20:35:34.669] [REFramework] [info] [rftest] regression: PASS imgui.indent takes fractional widths
+[2026-12-19 20:35:34.669] [REFramework] [info] [rftest] regression: PASS imgui.table_get_column_name() means the current column
+[2026-12-19 20:35:34.842] [REFramework] [info] [rftest] regression: PASS release() right after add_ref() on a new array keeps the engine's local page alive -- released array destroyed 2 frames after release()
+[2026-12-19 20:35:34.842] [REFramework] [info] [rftest] regression: PASS an object the engine releases inside a call from re.on_frame stays alive until its local cleanup -- array destroyed 2 frames after SetValue(nil)
+[2026-12-19 20:35:34.842] [REFramework] [info] [rftest] regression: PASS an object the engine releases inside a call from re.on_pre_application_entry stays alive until its local cleanup -- array destroyed 2 frames after SetValue(nil)
+[2026-12-19 20:35:34.842] [REFramework] [info] [rftest] regression: PASS an object the engine releases inside a call from re.on_application_entry stays alive until its local cleanup -- array destroyed 2 frames after SetValue(nil)
+[2026-12-19 20:35:34.842] [REFramework] [info] [rftest] regression: PASS an object the engine releases inside a call from re.on_pre_gui_draw_element stays alive until its local cleanup -- array destroyed 2 frames after SetValue(nil)
+[2026-12-19 20:35:34.842] [REFramework] [info] [rftest] regression: PASS an object the engine releases inside a call from re.on_gui_draw_element stays alive until its local cleanup -- array destroyed 2 frames after SetValue(nil)
+[2026-12-19 20:35:34.842] [REFramework] [info] [rftest] regression: PASS an object the engine releases inside a call from a transform's hook_update stays alive until its local cleanup -- array destroyed 2 frames after SetValue(nil)
+[2026-12-19 20:35:34.842] [REFramework] [info] [rftest] regression: PASS imgui.text_colored shows '%' sequences literally
+[2026-12-19 20:35:34.872] [REFramework] [info] [rftest] regression: PASS a wrapper fetched after release() keeps its reference when the released wrapper is collected
+[2026-12-19 20:35:34.872] [REFramework] [info] [rftest] regression: PASS a wrapper that calls add_ref() again after release() releases that reference when collected
+[2026-12-19 20:35:35.034] [REFramework] [error] Present failed: 87a0001
+[2026-12-19 20:35:35.036] [REFramework] [error] Present failed: -7785ffff
+[2026-12-19 20:35:35.229] [REFramework] [info] [rftest] regression: PASS thread.get_hook_storage() after a nested hooked call
+[2026-12-19 20:35:35.229] [REFramework] [info] [rftest] regression: PASS a vector call made from a hook leaves the outer call's vector arguments alone
+[2026-12-19 20:35:35.229] [REFramework] [info] [rftest] regression: PASS a ValueType call made from a hook leaves the outer call's value alone
+[2026-12-19 20:35:35.229] [REFramework] [info] [rftest] regression: PASS a struct result a pre-hook writes before skipping the original reaches the caller -- return buffer 0xabf5bfe6b0
+[2026-12-19 20:35:35.242] [REFramework] [info] [rftest] regression: FAIL imgui scroll setters default to centering (0.5) -- ... BIOHAZARD RE4\reframework\autorun\rftest_regression.lua:1469: set_scroll_here_y: both child windows visible: expected a truthy value, got false
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS get_vm_context
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS ManagedObject type / is_managed_object -- System.String
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS Method::invoke instance (String.get_Length) -- 6
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS Method::invoke returning an object (String.ToUpper)
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS ManagedObject add_ref / release -- 1 -> 2
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS create_managed_string (wchar_t)
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS Method::invoke static Int32 (Math.Max) -- 7
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS Method::invoke static Double (Math.Sqrt) -- 2.000000
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS invoke rejects a wrong argument count -- result 3
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS typeof -- System.RuntimeType
+[2026-12-19 20:35:35.311] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS get_native_singleton(via.SceneManager)
+[2026-12-19 20:35:35.312] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS get_native_singletons returns every native singleton -- API.hpp 164, C API 164
+[2026-12-19 20:35:35.312] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS create_managed_array -- System.Int32[]
+[2026-12-19 20:35:35.315] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS REType layout: REFramework detected the layout and logged it -- [REType layout] Detected 0x60 (super +0x38, fields +0x50, classInfo +0x58) from 4 anchors (matches the game-id table). System.String: tdef 7ff7216cb208, REType 1dd54e4aba0, +0x38..+0x60 = 1dd567f8b60 0 1dd54e4a490 1dd532c95b0 7ff7216cb208 0; via.Component: tdef 7ff72141bc08, REType 1dd567fc910, +0x3
+[2026-12-19 20:35:35.316] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS REType classInfo points back at its type definition -- 5 types
+[2026-12-19 20:35:35.316] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS REType super chain of via.Transform: named types, via.Component next, ends in null -- via.Transform -> via.Component -> via.clr.ManagedObject -> via.Object
+[2026-12-19 20:35:35.316] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS REType reflection property DeltaTime of a transform the test creates -- DeltaTime 0.458748
+[2026-12-19 20:35:35.357] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS removing a vtable hook from one method keeps the other methods' hooks on that object -- A's hook still fired after B's was removed; object info back 1 frames after deleting A; GetHashCode slot its own function [installed after 1 frames, A 1 call, B 1 call; B's hook gone after 1 frames]
+[2026-12-19 20:35:35.359] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS add_hook: args, return value, SKIP_ORIGINAL -- observe=7 args=(3,7) argc=5 post=1 replace=42 skip=42
+[2026-12-19 20:35:35.359] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS remove_hook -- Max(3, 7) after remove = 7
+[2026-12-19 20:35:35.359] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS add_hook from plugin initialize: by-value Single args (Math.Max) -- Max = 1.500000, hook saw (1.500000, -2.500000)
+[2026-12-19 20:35:36.298] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS a plugin-created Lua state keeps add_ref'd objects and releases them when deleted -- engine refs 1 before the plugin's add_ref, 2 while L2 held the array (30 frames, collected every frame), 1 after delete_script_state (expected 1; first moved to 1 after 2 frames)
+[2026-12-19 20:35:38.532] [REFramework] [info] [rftest] regression: PASS FreeCam moves the camera's world position every frame while its move key is held -- camera's hook_update callbacks since FreeCam was turned on 91; world position changed in 0 of 20 frames without a key, then in 60 of 60 frames with the move key held (last at frame 60), from (0.0000, 0.0000, 0.0000) to (0.0000, 13.0509, 0.0000) (13.0509 along the camera's up axis)
+[2026-12-19 20:35:39.348] [REFramework] [info] [rftest] regression: PASS the camera's transform is updated again after FreeCam is turned off -- over 30 frames: camera's hook_update callbacks 32, world position at the camera's position before the transform update in 32 frames (last: set (0.0000, 0.3000, 0.0000), before the update (0.0000, 0.0000, 0.0000), world (0.0000, 0.0000, 0.0000))
+[2026-12-19 20:35:39.348] [REFramework] [info] [rftest] regression: FAIL require inside a coroutine that is collected afterwards -- pending: did not finish (hung or crashed the game?)
+[2026-12-19 20:35:39.348] [REFramework] [info] [rftest] regression: FAIL a call that faults inside an engine frame from re.on_frame leaves REFramework's frame open -- pending: did not finish (hung or crashed the game?)
+[2026-12-19 20:35:39.348] [REFramework] [info] [rftest] regression: FAIL an array kept with add_ref() stays intact across frames -- pending: did not finish (hung or crashed the game?)
+[2026-12-19 20:35:39.348] [REFramework] [info] [rftest] regression: FAIL hooking a struct-returning method with a float parameter -- pending: did not finish (hung or crashed the game?)
+[2026-12-19 20:35:39.348] [REFramework] [info] [rftest] regression: FAIL draw.sphere / draw.capsule draw nothing when the camera's transform or joints are missing -- pending: did not finish (hung or crashed the game?)
+[2026-12-19 20:35:39.348] [REFramework] [info] [rftest] regression: FAIL draw.sphere / draw.capsule draw nothing when the camera's GameObject is null -- pending: did not finish (hung or crashed the game?)
+[2026-12-19 20:35:39.349] [REFramework] [info] [rftest] regression: DONE pass=54 fail=7 skip=1 (results written)
+[2026-12-19 20:35:39.903] [REFramework] [info] [Plugin] [rftest] plugin: frame 300 stage 2 (269 frames in) pre_update 153 post_update 153 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:35:43.650] [REFramework] [info] [Plugin] [rftest] plugin: frame 600 stage 2 (569 frames in) pre_update 303 post_update 303 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:35:47.594] [REFramework] [info] [Plugin] [rftest] plugin: frame 900 stage 2 (869 frames in) pre_update 453 post_update 452 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:35:51.387] [REFramework] [info] [Plugin] [rftest] plugin: frame 1200 stage 2 (1169 frames in) pre_update 603 post_update 602 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:35:55.433] [REFramework] [info] [Plugin] [rftest] plugin: frame 1500 stage 2 (1469 frames in) pre_update 753 post_update 753 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:36:02.033] [REFramework] [info] [Plugin] [rftest] plugin: frame 1800 stage 2 (1769 frames in) pre_update 903 post_update 903 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:36:09.150] [REFramework] [error] RIP: 7ff93d9114ef
+[2026-12-19 20:36:09.150] [REFramework] [error] RSP: abf5bfe448
+[2026-12-19 20:36:09.150] [REFramework] [error] RCX: 1dd49ea2c30
+[2026-12-19 20:36:09.150] [REFramework] [error] RDX: 1dd36e3e110
+[2026-12-19 20:36:09.150] [REFramework] [error] R8: a
+[2026-12-19 20:36:09.150] [REFramework] [error] R9: abf5bfe3f8
+[2026-12-19 20:36:09.150] [REFramework] [error] R10: 1b
+[2026-12-19 20:36:09.150] [REFramework] [error] R11: abf5bfe430
+[2026-12-19 20:36:09.150] [REFramework] [error] R12: 7ff7179d1220
+[2026-12-19 20:36:09.150] [REFramework] [error] R13: 0
+[2026-12-19 20:36:09.150] [REFramework] [error] R14: abf5bfe7c0
+[2026-12-19 20:36:09.150] [REFramework] [error] R15: 7ff722b68e00
+[2026-12-19 20:36:09.150] [REFramework] [error] RAX: 2
+[2026-12-19 20:36:09.150] [REFramework] [error] RBX: 1dd36e3e0f8
+[2026-12-19 20:36:09.150] [REFramework] [error] RBP: abf5bfe800
+[2026-12-19 20:36:09.150] [REFramework] [error] RSI: 1dd49ea2c30
+[2026-12-19 20:36:09.150] [REFramework] [error] RDI: 1
+[2026-12-19 20:36:09.150] [REFramework] [error] EFLAGS: 10202
+[2026-12-19 20:36:09.150] [REFramework] [error] CS: 33
+[2026-12-19 20:36:09.150] [REFramework] [error] DS: 2b
+[2026-12-19 20:36:09.150] [REFramework] [error] ES: 2b
+[2026-12-19 20:36:09.150] [REFramework] [error] FS: 53
+[2026-12-19 20:36:09.150] [REFramework] [error] GS: 2b
+[2026-12-19 20:36:09.150] [REFramework] [error] SS: 2b
+[2026-12-19 20:36:09.152] [REFramework] [error] Call stack:
+[2026-12-19 20:36:09.161] [REFramework] [error] 
+[2026-12-19 20:36:09.161] [REFramework] [error] Exception thrown in REMethodDefinition::invoke for System.Action.Invoke
+[2026-12-19 20:36:09.161] [REFramework] [error] 2
+[2026-12-19 20:36:09.163] [REFramework] [info] [rftest] regression: PASS a call that faults inside an engine frame from re.on_frame leaves REFramework's frame open -- thread reference count 1 -> 1, VM global frame count 2 -> 1, local frame depth 1 -> 1
+[2026-12-19 20:36:09.164] [REFramework] [info] [rftest] regression: DONE pass=55 fail=6 skip=1 (results written)
+[2026-12-19 20:36:09.248] [REFramework] [info] [rftest] regression: PASS draw.sphere / draw.capsule draw nothing when the camera's transform or joints are missing -- calls the hooks passed through in the 2 frames since they were installed: get_GameObject 4, get_Joints 0, System.Array.GetLength 87, via.Joint.get_Rotation 0
+[2026-12-19 20:36:09.249] [REFramework] [info] [rftest] regression: DONE pass=56 fail=5 skip=1 (results written)
+[2026-12-19 20:36:10.267] [REFramework] [info] [Plugin] [rftest] plugin: frame 2100 stage 2 (2069 frames in) pre_update 1053 post_update 1053 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:36:10.625] [REFramework] [info] [rftest] regression: PASS an array kept with add_ref() stays intact across frames
+[2026-12-19 20:36:10.626] [REFramework] [info] [rftest] regression: DONE pass=57 fail=4 skip=1 (results written)
+[2026-12-19 20:36:14.204] [REFramework] [info] [rftest] regression: op_Multiply hook saw 7237 game calls
+[2026-12-19 20:36:14.204] [REFramework] [info] [rftest] regression: PASS hooking a struct-returning method with a float parameter
+[2026-12-19 20:36:14.205] [REFramework] [info] [rftest] regression: DONE pass=58 fail=3 skip=1 (results written)
+[2026-12-19 20:36:14.205] [REFramework] [info] [rftest] regression: PASS draw.sphere / draw.capsule draw nothing when the camera's GameObject is null -- calls the hooks passed through in the 120 frames since they were installed: get_GameObject 4, get_Joints 0, System.Array.GetLength 1167, via.Joint.get_Rotation 0
+[2026-12-19 20:36:14.206] [REFramework] [info] [rftest] regression: DONE pass=59 fail=2 skip=1 (results written)
+[2026-12-19 20:36:14.628] [REFramework] [info] [rftest] regression: PASS require inside a coroutine that is collected afterwards -- 300 coroutines, each collected right after its require, in 12 frames
+[2026-12-19 20:36:14.629] [REFramework] [info] [rftest] regression: DONE pass=60 fail=1 skip=1 (results written)
+[2026-12-19 20:36:14.629] [REFramework] [info] [rftest] regression: DONE pass=60 fail=1 skip=1 (results written)
+[2026-12-19 20:36:16.036] [REFramework] [info] [Plugin] [rftest] plugin: frame 2400 stage 2 (2369 frames in) pre_update 1203 post_update 1203 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:36:21.319] [REFramework] [info] [Plugin] [rftest] plugin: frame 2700 stage 2 (2669 frames in) pre_update 1353 post_update 1353 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:36:26.576] [REFramework] [info] [Plugin] [rftest] plugin: frame 3000 stage 2 (2969 frames in) pre_update 1503 post_update 1503 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS VMContext begin_managed_frame / end_managed_frame exist (1.17) -- REFramework plugin API 1.17
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS an object the engine releases on a plugin-owned thread outside a managed frame is destroyed at once when no thread holds a frame (control) -- 5 of 5 releases made while no thread held a frame destroyed the array at once (5 tries); last: thread rc 0 depth 0 VM 0 at the release; array count right after SetValue(null) 0 (0: destroyed at once), page 2 -> 1
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS begin_managed_frame / end_managed_frame on a plugin-owned thread: balanced and nesting-safe -- results begin 0, begin 0, end 0, end 0, extra end 6; rc 0 depth 0 VM 0 -> rc 1 depth 1 VM 1 -> rc 2 depth 2 VM 1 -> rc 1 depth 1 VM 1 -> rc 0 depth 0 VM 0 -> rc 0 depth 0 VM 0
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS begin_managed_frame / end_managed_frame refuse another thread's context -- begin 5, end 5 with the game thread's context; then begin 0, end 0 with this thread's; rc 0 depth 0 VM 0 -> rc 0 depth 0 VM 0 -> rc 0 depth 0 VM 0
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS API.hpp ManagedFrame opens a frame for its scope -- opened 1; rc 0 depth 0 VM 0 -> rc 1 depth 1 VM 1 -> rc 0 depth 0 VM 0
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS an object the engine releases on a plugin-owned thread inside begin/end_managed_frame stays alive until the frame's end -- begin 0, end 0; in the frame rc 1 depth 1 VM 1; array count 1 once stored, 1 right after SetValue(null) (0: destroyed at once), 0 0 ms after the frame's end; page count 2 -> 2
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS an object a plugin-owned thread creates inside begin/end_managed_frame that nothing holds is collected at the frame's end -- begin 0, end 0; unheld array count -1 in the frame (negative: a local), 0 right after the frame's end (0: collected); kept array 1; page count 2 (array below the kept one -1)
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS get_managed_singletons returns every managed singleton -- API.hpp 196, C API 196
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS on_present fires -- 3034
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS on_pre_application_entry(UpdateBehavior) fires -- 1520
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS on_post_application_entry(UpdateBehavior) fires -- 1520
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS on_lua_state_created fires -- 1
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS on_imgui_frame fires -- 1516
+[2026-12-19 20:36:27.180] [REFramework] [info] [Plugin] [rftest] plugin_api: PASS lock_lua / unlock_lua
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_api: DONE pass=42 fail=0 skip=0 (results written)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS on_pre_application_entry(UpdateBehavior) callbacks run inside an engine frame -- 1520 calls: lowest thread reference count 1, lowest VM global frame count 1
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS on_post_application_entry(UpdateBehavior) callbacks run inside an engine frame -- 1520 calls: lowest thread reference count 1, lowest VM global frame count 1
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS on_pre_gui_draw_element callbacks run inside an engine frame -- 26675 calls: lowest thread reference count 1, lowest VM global frame count 1
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS on_message callbacks run inside an engine frame -- 12444 calls: lowest thread reference count 1, lowest VM global frame count 1
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL on_lua_state_created callback may register callbacks -- pending: did not finish (deadlock?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL registering a callback from inside on_present does not deadlock -- pending: did not finish (deadlock?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL a plugin's Lua state calling on its own thread leaves the main state's call arguments alone -- pending: did not finish (crashed or hung the game?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL creating a swap chain for another window does not reset the device -- pending: did not finish (crashed or hung the game?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL creating a swap chain for another window under a lock on_device_reset takes does not deadlock -- pending: did not finish (deadlock?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL creating a swap chain for another window under a lock that a reset for the game's window waits for does not deadlock -- pending: did not finish (deadlock?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL a window with a VR runtime's title that REFramework first sees late is filtered: its swap chain does not become REFramework's -- pending: did not finish (crashed or hung the game?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL a window with a VR runtime's title whose thread presents it without dispatching messages is filtered without a deadlock -- pending: did not finish (deadlock?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL presenting a swap chain for another window under a lock that a reset for the game's window waits for does not deadlock -- pending: did not finish (deadlock?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL a managed exception left pending on a plugin-owned thread inside begin/end_managed_frame is handled at the frame's end -- pending: did not finish (crashed or hung the game?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL a begin_managed_frame a callback leaves open is logged when the dispatch ends, once per thread -- pending: did not finish (crashed or hung the game?)
+[2026-12-19 20:36:27.181] [REFramework] [info] [Plugin] [rftest] plugin_regression: FAIL from the game's first teardown entry (TerminateScene) begin_managed_frame refuses with NOT_AVAILABLE and opens no frame -- at shutdown: not run (the game exited without running its TerminateScene entry, REFramework did not call on_pre_application_entry(TerminateScene), or the game ended before the result was written)
+[2026-12-19 20:36:27.182] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=21 fail=12 skip=3 (results written)
+[2026-12-19 20:36:27.214] [REFramework] [error] [ManagedFrame] Thread 26844 left 1 begin_managed_frame call(s) open at the end of a REFramework callback dispatch, 1 of them holding an engine frame (1 not ended on this thread in all). Until each is ended on this thread, the VM's global frame count does not reach 0, so the engine carries out no thread's deferred releases. Logged once per thread.
+[2026-12-19 20:36:27.214] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS a managed exception left pending on a plugin-owned thread inside begin/end_managed_frame is handled at the frame's end -- begin 0, end 0; pending slot 0000000000000000 before, exception 000001DD3701D3B0 put there (has_exception 1), slot 0000000000000000 right after the frame's end (has_exception 0; 0: handled)
+[2026-12-19 20:36:27.215] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=22 fail=11 skip=3 (results written)
+[2026-12-19 20:36:27.215] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS on_lua_state_created callback may register callbacks
+[2026-12-19 20:36:27.216] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=23 fail=10 skip=3 (results written)
+[2026-12-19 20:36:27.285] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS registering a callback from inside on_present does not deadlock
+[2026-12-19 20:36:27.285] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=24 fail=9 skip=3 (results written)
+[2026-12-19 20:36:27.427] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS a begin_managed_frame a callback leaves open is logged when the dispatch ends, once per thread -- begins in 5 callbacks: 0, 0, 0, 0, 0; then ends 0, 0, 0, 0, 0, extra end 6; game thread rc 1 depth 1 VM 1 before, rc 1 depth 1 VM 1 after; log lines naming game thread 26844 as having left a begin open: 1 (want 1; D:\SteamLibrary\steamapps\common\RESIDENT EVIL 4  BIOHAZARD RE4\re2_framework_log.txt)
+[2026-12-19 20:36:27.427] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=25 fail=8 skip=3 (results written)
+[2026-12-19 20:36:27.705] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS a plugin's Lua state calling on its own thread leaves the main state's call arguments alone -- main state (thread 26844): (10, 20, 30) / 2 = (5, 10, 15), expected (5, 10, 15); plugin thread (5576, L3's hook on System.Math.Log10(System.Double)): (100, 200, 300) / 4 = (25, 50, 75), then while the main state's call ran (1000, 2000, 3000) / 4 = (250, 500, 750)
+[2026-12-19 20:36:27.709] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=26 fail=7 skip=3 (results written)
+[2026-12-19 20:36:28.796] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS creating a swap chain for another window does not reset the device -- CreateSwapChainForHwnd 0x00000000; on_device_reset called 0 times; 60 presents after it
+[2026-12-19 20:36:28.797] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=27 fail=6 skip=3 (results written)
+[2026-12-19 20:36:28.807] [REFramework] [info] [Plugin] [rftest] plugin: lock-cycle test: thread A (23592) goes on because thread B finished and creates its swap chain
+[2026-12-19 20:36:28.833] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS creating a swap chain for another window under a lock on_device_reset takes does not deadlock -- thread B: CreateSwapChainForHwnd 0x00000000, finished; thread A went on because thread B finished: CreateSwapChainForHwnd 0x00000000; on_device_reset entered 0 times during the test
+[2026-12-19 20:36:28.833] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=28 fail=5 skip=3 (results written)
+[2026-12-19 20:36:28.864] [REFramework] [info] [Plugin] [rftest] plugin: on_device_reset during the lock-cycle test (thread 17180): taking the test's lock
+[2026-12-19 20:36:28.864] [REFramework] [info] [Plugin] [rftest] plugin: reset-cycle test: thread A (31956) goes on because on_device_reset was entered and creates its swap chain
+[2026-12-19 20:36:28.875] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:36:30.001] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS creating a swap chain for another window under a lock that a reset for the game's window waits for does not deadlock -- thread B (the game's window 0000000000090CB6): CreateSwapChainForHwnd 0x887A0001, on_device_reset called 1 times on it, finished; thread A went on because on_device_reset was entered: CreateSwapChainForHwnd 0x00000000; on_device_reset entered 1 times during the test; 60 presents after it
+[2026-12-19 20:36:30.002] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=29 fail=4 skip=3 (results written)
+[2026-12-19 20:36:30.036] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:36:32.539] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:36:33.631] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS a window with a VR runtime's title that REFramework first sees late is filtered: its swap chain does not become REFramework's -- thread B (the game's window 0000000000090CB6): CreateSwapChainForHwnd 0x887A0001, nested CreateSwapChainForHwnd 0x887A0001, on_device_reset called 2 times on it, phase 1 in its callback: yes; the window "rftest PimaxXR stand-in": CreateSwapChainForHwnd 0x00000000; Present 0x00000000, phase 1 after it: yes; Present 2500 ms later (dispatching messages meanwhile) 0x00000000, phase 1 after it: yes; 61 presents after it
+[2026-12-19 20:36:33.632] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=30 fail=3 skip=3 (results written)
+[2026-12-19 20:36:33.664] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:36:36.186] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:36:37.130] [REFramework] [info] [Plugin] [rftest] plugin: frame 3300 stage 11 (48 frames in) pre_update 1659 post_update 1659 lua_done 0 hooks_tested 1 multistate_done 1
+[2026-12-19 20:36:37.412] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS a window with a VR runtime's title whose thread presents it without dispatching messages is filtered without a deadlock -- thread B (the game's window 0000000000090CB6): CreateSwapChainForHwnd 0x887A0001, nested CreateSwapChainForHwnd 0x887A0001, on_device_reset called 2 times on it, phase 1 in its callback: yes; the window "rftest PimaxXR stand-in without messages": CreateSwapChainForHwnd 0x00000000; Present 0x00000000, phase 1 after it: yes; Present 2500 ms later (presenting without dispatching messages meanwhile) 0x00000000, phase 1 after it: yes; 62 presents after it
+[2026-12-19 20:36:37.413] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=31 fail=2 skip=3 (results written)
+[2026-12-19 20:36:37.447] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:36:37.447] [REFramework] [info] [Plugin] [rftest] plugin: present-cycle test: thread B (29712) in on_device_reset, phase 1: 1; taking the test's lock
+[2026-12-19 20:36:37.447] [REFramework] [info] [Plugin] [rftest] plugin: present-cycle test: thread A (2404) goes on because on_device_reset was entered and presents its swap chain
+[2026-12-19 20:36:37.951] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:36:39.013] [REFramework] [info] [Plugin] [rftest] plugin_regression: PASS presenting a swap chain for another window under a lock that a reset for the game's window waits for does not deadlock -- thread B (the game's window 0000000000090CB6): CreateSwapChainForHwnd 0x887A0001, nested CreateSwapChainForHwnd 0x887A0001, on_device_reset called 2 times on it, phase 1 in its callback: yes, finished; thread A went on because on_device_reset was entered; its window's swap chain: CreateSwapChainForHwnd 0x00000000; Present before the test 0x00000000 (counted 1), then 2 in phase 1 (yes), 500 ms apart: 0x00000000 (counted 1), 0x00000000 (counted 1); 60 presents after it
+[2026-12-19 20:36:39.014] [REFramework] [info] [Plugin] [rftest] plugin_regression: DONE pass=32 fail=1 skip=3 (results written)
+[2026-12-19 20:36:55.123] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:37:06.136] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+[2026-12-19 20:37:17.150] [REFramework] [error] [Streamline] Failed to get sl.dlss_g.dll module handle
+device resets: 13

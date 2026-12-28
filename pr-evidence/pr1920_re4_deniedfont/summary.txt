@@ -1,0 +1,16 @@
+
+Suite             Pass Fail Skip Note                                         
+-----             ---- ---- ---- ----                                         
+regression          60    1    1 re4                                          
+plugin_api          42    0    0 RE4                                          
+plugin_regression   32    1    3 RE4                                          
+denied               1    0    0 fonts link present: True, target denied: True
+
+
+
+FAIL regression: imgui scroll setters default to centering (0.5) -- ... BIOHAZARD RE4\reframework\autorun\rftest_regression.lua:1469: set_scroll_here_y: both child windows visible: expected a truthy value, got false
+FAIL plugin_regression: from the game's first teardown entry (TerminateScene) begin_managed_frame refuses with NOT_AVAILABLE and opens no frame -- at shutdown: not run (the game exited without running its TerminateScene entry, REFramework did not call on_pre_application_entry(TerminateScene), or the game ended before the result was written)
+SKIP regression: a string written into a two-dimensional string array is stored -- no System.String[,] instance known in this game (looked for the static fields app.UIPartsContactPanelBase.mArrPlayStateName, snow.eventcut.UniqueEventManager.OtomoClipNodeMatrix)
+SKIP plugin_regression: job validation: a job in a reused job entry never runs the function of the job the entry held before -- REFramework validates job functions from TDB 82 on (immediate_patch_re9); this game is TDB 71
+SKIP plugin_regression: job validation: a job whose function the integrity check replaced still runs its own function -- REFramework validates job functions from TDB 82 on (immediate_patch_re9); this game is TDB 71
+SKIP plugin_regression: job validation: a replaced job runs its own function, not that of another job with the same JobSet, context and argument -- REFramework validates job functions from TDB 82 on (immediate_patch_re9); this game is TDB 71

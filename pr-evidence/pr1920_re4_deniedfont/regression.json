@@ -1,0 +1,322 @@
+{
+    "build_date": "18.12.2026",
+    "commit": "c79beac7c6e7cc9b12c4931006fba33d731a5adf",
+    "fail": 1,
+    "frames": 1161,
+    "game": "re4",
+    "pass": 60,
+    "skip": 1,
+    "suite": "regression",
+    "tests": [
+        {
+            "detail": "",
+            "name": "fs.write rejects a root-relative path",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "fs.read rejects a drive-relative path",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "fs.read rejects a root-relative path",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "io.open rejects a root-relative path",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "json.dump_file refuses a root-relative path",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "json.load_file rejects a root-relative path",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "imgui.load_font rejects a root-relative path",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "relative paths still work (fs, io, json)",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "package.loadlib loads a DLL from reframework/data",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "package.loadlib returns nil plus a message for a missing DLL",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "package.loadlib inside a coroutine returns its own results",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "DLL write check covers names Windows normalizes (trailing dot, trailing space, NUL)",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "loadlib and require refuse a file reached by an 8.3 short name ending in .DLL",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "set_field with a ValueType writes only the field (via.vec3.x)",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "set_field on a System.Char field stores the value",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "ValueType read_* rejects reads that run past the buffer",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "REManagedObject read_*/write_* reject values that run past the object",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "array[i] = ValueType stores the value (System.Guid)",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "array[i] = value checks the index and the kind of value",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "REManagedObject read_dword(0xE) on a String reads across the header's end (control)",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "REManagedObject read_*/write_* on a String are bounded by the String's own size",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "REManagedObject read_*/write_* on a short String stop at the String's end",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "REField:get_data(nil) on a non-literal static System.String field reads the String (control)",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "an object pushed again after add_ref() and release() holds its own reference",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "integer argument to a System.Double parameter",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "float argument to a System.Int32 parameter",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "integer address to an out System.Single / System.Double parameter",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "scalar * vector",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "vector * vector raises instead of returning zeros",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "Matrix4x4f / Quaternion negative index reads return nil",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "Matrix4x4f / Quaternion out-of-range writes raise",
+            "status": "PASS"
+        },
+        {
+            "detail": "28 calls",
+            "name": "a method called on a ValueType gets the value as `this` in every call spelling",
+            "status": "PASS"
+        },
+        {
+            "detail": "no System.String[,] instance known in this game (looked for the static fields app.UIPartsContactPanelBase.mArrPlayStateName, snow.eventcut.UniqueEventManager.OtomoClipNodeMatrix)",
+            "name": "a string written into a two-dimensional string array is stored",
+            "status": "SKIP"
+        },
+        {
+            "detail": "checked System.Collections.Generic.LinkedList`1<!0>.VersionName",
+            "name": "REField:get_data(nil) on a literal System.String field returns the constant's text",
+            "status": "PASS"
+        },
+        {
+            "detail": "at load: thread reference count 1, VM global frame count 2; first re.on_frame call (frame 1): 1, 1",
+            "name": "a script's load and its first re.on_frame call run inside an engine frame",
+            "status": "PASS"
+        },
+        {
+            "detail": "24 calls",
+            "name": "a primitive passed as a ValueType or a boxed value arrives as its value",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "imgui.get_id(int) hashes with the ID stack",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "imgui.indent takes fractional widths",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "imgui.table_get_column_name() means the current column",
+            "status": "PASS"
+        },
+        {
+            "detail": "released array destroyed 2 frames after release()",
+            "name": "release() right after add_ref() on a new array keeps the engine's local page alive",
+            "status": "PASS"
+        },
+        {
+            "detail": "array destroyed 2 frames after SetValue(nil)",
+            "name": "an object the engine releases inside a call from re.on_frame stays alive until its local cleanup",
+            "status": "PASS"
+        },
+        {
+            "detail": "array destroyed 2 frames after SetValue(nil)",
+            "name": "an object the engine releases inside a call from re.on_pre_application_entry stays alive until its local cleanup",
+            "status": "PASS"
+        },
+        {
+            "detail": "array destroyed 2 frames after SetValue(nil)",
+            "name": "an object the engine releases inside a call from re.on_application_entry stays alive until its local cleanup",
+            "status": "PASS"
+        },
+        {
+            "detail": "array destroyed 2 frames after SetValue(nil)",
+            "name": "an object the engine releases inside a call from re.on_pre_gui_draw_element stays alive until its local cleanup",
+            "status": "PASS"
+        },
+        {
+            "detail": "array destroyed 2 frames after SetValue(nil)",
+            "name": "an object the engine releases inside a call from re.on_gui_draw_element stays alive until its local cleanup",
+            "status": "PASS"
+        },
+        {
+            "detail": "array destroyed 2 frames after SetValue(nil)",
+            "name": "an object the engine releases inside a call from a transform's hook_update stays alive until its local cleanup",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "imgui.text_colored shows '%' sequences literally",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "a wrapper fetched after release() keeps its reference when the released wrapper is collected",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "a wrapper that calls add_ref() again after release() releases that reference when collected",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "thread.get_hook_storage() after a nested hooked call",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "a vector call made from a hook leaves the outer call's vector arguments alone",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "a ValueType call made from a hook leaves the outer call's value alone",
+            "status": "PASS"
+        },
+        {
+            "detail": "return buffer 0xabf5bfe6b0",
+            "name": "a struct result a pre-hook writes before skipping the original reaches the caller",
+            "status": "PASS"
+        },
+        {
+            "detail": "... BIOHAZARD RE4\\reframework\\autorun\\rftest_regression.lua:1469: set_scroll_here_y: both child windows visible: expected a truthy value, got false",
+            "name": "imgui scroll setters default to centering (0.5)",
+            "status": "FAIL"
+        },
+        {
+            "detail": "camera's hook_update callbacks since FreeCam was turned on 91; world position changed in 0 of 20 frames without a key, then in 60 of 60 frames with the move key held (last at frame 60), from (0.0000, 0.0000, 0.0000) to (0.0000, 13.0509, 0.0000) (13.0509 along the camera's up axis)",
+            "name": "FreeCam moves the camera's world position every frame while its move key is held",
+            "status": "PASS"
+        },
+        {
+            "detail": "over 30 frames: camera's hook_update callbacks 32, world position at the camera's position before the transform update in 32 frames (last: set (0.0000, 0.3000, 0.0000), before the update (0.0000, 0.0000, 0.0000), world (0.0000, 0.0000, 0.0000))",
+            "name": "the camera's transform is updated again after FreeCam is turned off",
+            "status": "PASS"
+        },
+        {
+            "detail": "300 coroutines, each collected right after its require, in 12 frames",
+            "name": "require inside a coroutine that is collected afterwards",
+            "status": "PASS"
+        },
+        {
+            "detail": "thread reference count 1 -> 1, VM global frame count 2 -> 1, local frame depth 1 -> 1",
+            "name": "a call that faults inside an engine frame from re.on_frame leaves REFramework's frame open",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "an array kept with add_ref() stays intact across frames",
+            "status": "PASS"
+        },
+        {
+            "detail": "",
+            "name": "hooking a struct-returning method with a float parameter",
+            "status": "PASS"
+        },
+        {
+            "detail": "calls the hooks passed through in the 2 frames since they were installed: get_GameObject 4, get_Joints 0, System.Array.GetLength 87, via.Joint.get_Rotation 0",
+            "name": "draw.sphere / draw.capsule draw nothing when the camera's transform or joints are missing",
+            "status": "PASS"
+        },
+        {
+            "detail": "calls the hooks passed through in the 120 frames since they were installed: get_GameObject 4, get_Joints 0, System.Array.GetLength 1167, via.Joint.get_Rotation 0",
+            "name": "draw.sphere / draw.capsule draw nothing when the camera's GameObject is null",
+            "status": "PASS"
+        }
+    ]
+}

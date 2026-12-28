@@ -1,0 +1,11 @@
+
+Suite             Pass Fail Skip Note
+-----             ---- ---- ---- ----
+regression          61    1    1 re4 
+plugin_api          42    0    0 RE4 
+plugin_regression   31    0    0 RE4 
+
+
+
+FAIL regression: imgui scroll setters default to centering (0.5) -- ... BIOHAZARD RE4\reframework\autorun\rftest_regression.lua:1507: set_scroll_here_y: both child windows visible: expected a truthy value, got false
+SKIP regression: a string written into a two-dimensional string array is stored -- no System.String[,] instance known in this game (looked for the static fields app.UIPartsContactPanelBase.mArrPlayStateName, snow.eventcut.UniqueEventManager.OtomoClipNodeMatrix)
